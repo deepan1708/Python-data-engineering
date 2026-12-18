@@ -125,6 +125,6 @@ Aspiring Data Engineer | SQL | Python | ETL
 Tamil Nadu, India
 
 - GitHub: [@deepan1708](https://github.com/deepan1708)
-- LinkedIn: add your profile link here
+- LinkedIn: www.linkedin.com/in/deepan-dataengineer
 
 Feedback and suggestions are welcome. Feel free to open an issue.
