@@ -1,1 +1,88 @@
+History of Python
+Who created Python?
 
+Python was created by Guido van Rossum, a Dutch programmer. He started working on it in December 1989 at CWI (Centrum Wiskunde & Informatica) in the Netherlands, as a hobby project during the Christmas holidays.
+
+Why was it created?
+
+Guido had worked on a language called ABC, which was easy to read and teach but had limits. He wanted a language that was:
+
+Easy to read and write
+Powerful enough for real work
+Able to handle exceptions and talk to the operating system
+
+Python was designed as a successor to ABC, taking its simple syntax and adding the features ABC lacked.
+
+Why is it called Python?
+
+Python is not named after the snake. Guido was reading the scripts of the British comedy show Monty Python's Flying Circus and chose the name from it. This is why the Python logo shows two snakes but the name comes from the comedy group.
+
+Timeline
+Year	Event
+1989	Guido van Rossum starts developing Python
+1991	Python 0.9.0 released (February). It had classes, functions, exception handling, and the core types list, dict and str
+1994	Python 1.0 released (January). Added lambda, map, filter and reduce
+2000	Python 2.0 released (October). Added list comprehensions and garbage collection
+2001	Python Software Foundation (PSF) founded to manage and promote Python
+2008	Python 3.0 released (December). Not backward compatible with Python 2
+2018	Guido steps down as "Benevolent Dictator For Life" (BDFL)
+2019	A 5-member Steering Council starts leading Python's development
+2020	Python 2 reaches end of life (January 1). No more updates or fixes
+Python 1.x
+Python 0.9.0 (1991) was the first public release.
+Python 1.0 (1994) introduced functional programming tools: lambda, map, filter and reduce.
+Python 2.x
+Python 2.0 (2000) added list comprehensions and a garbage collector to free unused memory automatically.
+Python 2.7 (2010) was the last version of the 2.x series and was supported until 2020.
+Python 3.x
+
+Python 3.0 was released in 2008 to fix design problems in Python 2. It was not backward compatible, so code written in Python 2 needed changes to run on Python 3.
+
+Main differences from Python 2:
+
+Feature	Python 2	Python 3
+Print	print "Hello" (statement)	print("Hello") (function)
+Division	5 / 2 gives 2	5 / 2 gives 2.5
+Strings	ASCII by default	Unicode by default
+range()	xrange() was memory efficient	range() is memory efficient
+Support	Ended January 2020	Actively developed
+
+Important features added in Python 3 versions:
+
+Version	Year	Feature
+3.5	2015	async and await
+3.6	2016	f-strings
+3.8	2019	Walrus operator :=
+3.10	2021	Structural pattern matching (match, case)
+3.11	2022	Significant speed improvements
+
+A new Python version is released every year, in October.
+
+Guido van Rossum and the BDFL
+
+Guido led Python for almost 30 years with the title Benevolent Dictator For Life (BDFL), meaning he had the final say on decisions. In July 2018 he stepped down after a long debate over the walrus operator. Since 2019, Python is guided by an elected Steering Council of five members.
+
+The Zen of Python
+
+Tim Peters wrote 19 guiding principles for Python, known as the Zen of Python. Some of them:
+
+Beautiful is better than ugly.
+Simple is better than complex.
+Readability counts.
+
+You can read all of them by running:
+
+python
+import this
+Why did Python become so popular?
+Simple, readable syntax that is easy for beginners
+Huge standard library and a very large community
+Strong libraries for data work: NumPy (2006), pandas (2008)
+Widely used in data engineering, data science, machine learning, web development and automation
+Free and open source
+Summary
+Created by Guido van Rossum, started in 1989 at CWI, first released in 1991
+Named after Monty Python's Flying Circus, not the snake
+Python 1.0 in 1994, Python 2.0 in 2000, Python 3.0 in 2008
+Python 2 ended in 2020, and only Python 3 is used today
+Guided by the Python Software Foundation and the Steering Council
