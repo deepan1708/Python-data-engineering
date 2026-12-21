@@ -73,7 +73,7 @@ Readability counts.
 You can read all of them by running:
 
 python
-import this
+# import this
 Why did Python become so popular?
 Simple, readable syntax that is easy for beginners
 Huge standard library and a very large community
