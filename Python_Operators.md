@@ -7,33 +7,6 @@ Level: Beginner
 Topic: Python Operators
 Previous: Day 01, Python Fundamentals
 
-🎯 Learning Objectives
-
-By the end of this lesson, you will understand:
-
-What operators are in Python
-Arithmetic operators
-Comparison operators
-Assignment operators
-Logical operators
-Membership operators
-Identity operators
-Operator precedence
-How operators are used in Data Engineering
-📑 Table of Contents
-What Are Python Operators?
-Arithmetic Operators
-Comparison Operators
-Assignment Operators
-Logical Operators
-Membership Operators
-Identity Operators
-Operator Precedence
-Operators in Data Engineering
-Common Mistakes
-Interview Questions
-Practice Tasks
-Quick Revision
 1. What Are Python Operators?
 
 Operators are special symbols or keywords used to perform operations on variables and values.
