@@ -9,51 +9,6 @@
 **Topic:** Python Loops
 **Previous:** Day 02, Python Operators
 
----
-
-## 🎯 Learning Objectives
-
-By the end of this lesson, you will understand:
-
-- What loops are in Python
-- Why loops are important
-- `for` loops
-- `while` loops
-- The `range()` function
-- `break` statement
-- `continue` statement
-- `pass` statement
-- The `else` clause on loops
-- Nested loops
-- Star and number patterns
-- Real-world Data Engineering applications
-
-> **Note:** this lesson uses simple `if` statements inside loops (`if condition:` runs its block only when the condition is `True`). Conditional statements get their own detailed lesson.
-
----
-
-## 📑 Table of Contents
-
-1. [What Is a Loop?](#1-what-is-a-loop)
-2. [Why Loops Are Important](#2-why-loops-are-important)
-3. [The for Loop](#3-the-for-loop)
-4. [The range() Function](#4-the-range-function)
-5. [The while Loop](#5-the-while-loop)
-6. [for vs while](#6-for-vs-while)
-7. [break Statement](#7-break-statement)
-8. [continue Statement](#8-continue-statement)
-9. [pass Statement](#9-pass-statement)
-10. [The else Clause on Loops](#10-the-else-clause-on-loops)
-11. [Nested Loops](#11-nested-loops)
-12. [Star and Number Patterns](#12-star-and-number-patterns)
-13. [Loops in Data Engineering](#13-loops-in-data-engineering)
-14. [Common Mistakes](#14-common-mistakes)
-15. [Interview Questions](#15-interview-questions)
-16. [Practice Tasks](#16-practice-tasks)
-17. [Quick Revision](#17-quick-revision)
-
----
-
 ## 1. What Is a Loop?
 
 A **loop** is used to execute a block of code repeatedly.
