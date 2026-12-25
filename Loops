@@ -1,1 +1,1101 @@
+# 🐍 Day 03: Python Loops
 
+## 📌 Python for Data Engineering
+
+### Beginner to Advanced Learning Journey
+
+**Author:** Deepan Saravanan
+**Level:** Beginner
+**Topic:** Python Loops
+**Previous:** Day 02, Python Operators
+
+---
+
+## 🎯 Learning Objectives
+
+By the end of this lesson, you will understand:
+
+- What loops are in Python
+- Why loops are important
+- `for` loops
+- `while` loops
+- The `range()` function
+- `break` statement
+- `continue` statement
+- `pass` statement
+- The `else` clause on loops
+- Nested loops
+- Star and number patterns
+- Real-world Data Engineering applications
+
+> **Note:** this lesson uses simple `if` statements inside loops (`if condition:` runs its block only when the condition is `True`). Conditional statements get their own detailed lesson.
+
+---
+
+## 📑 Table of Contents
+
+1. [What Is a Loop?](#1-what-is-a-loop)
+2. [Why Loops Are Important](#2-why-loops-are-important)
+3. [The for Loop](#3-the-for-loop)
+4. [The range() Function](#4-the-range-function)
+5. [The while Loop](#5-the-while-loop)
+6. [for vs while](#6-for-vs-while)
+7. [break Statement](#7-break-statement)
+8. [continue Statement](#8-continue-statement)
+9. [pass Statement](#9-pass-statement)
+10. [The else Clause on Loops](#10-the-else-clause-on-loops)
+11. [Nested Loops](#11-nested-loops)
+12. [Star and Number Patterns](#12-star-and-number-patterns)
+13. [Loops in Data Engineering](#13-loops-in-data-engineering)
+14. [Common Mistakes](#14-common-mistakes)
+15. [Interview Questions](#15-interview-questions)
+16. [Practice Tasks](#16-practice-tasks)
+17. [Quick Revision](#17-quick-revision)
+
+---
+
+## 1. What Is a Loop?
+
+A **loop** is used to execute a block of code repeatedly.
+
+Instead of writing the same statement multiple times, we use a loop.
+
+### Without a loop
+
+```python
+print("Python")
+print("Python")
+print("Python")
+print("Python")
+print("Python")
+```
+
+### With a loop
+
+```python
+for i in range(5):
+    print("Python")
+```
+
+Both print `Python` five times, but the loop version stays short even if you need it 5,000 times.
+
+Each time the loop body runs once, it is called an **iteration**.
+
+### Types of loops in Python
+
+| Loop | Use it when |
+|---|---|
+| `for` | You know what to loop over (a list, a string, a range of numbers) |
+| `while` | You loop as long as a condition stays `True` |
+
+---
+
+## 2. Why Loops Are Important
+
+- **Remove repetition:** write the logic once, run it many times.
+- **Process collections:** go through every item in a list, every key in a dictionary, every character in a string.
+- **Handle data of any size:** the same code works for 10 rows or 10 million rows.
+- **Automate tasks:** read many files, call an API page by page, retry a failed connection.
+
+In data engineering, almost every pipeline has a loop somewhere: for each file, for each row, for each batch, for each page of an API.
+
+---
+
+## 3. The for Loop
+
+A `for` loop goes through the items of a sequence, one at a time.
+
+### Syntax
+
+```python
+for variable in sequence:
+    # code block (indented)
+```
+
+### Looping over a list
+
+```python
+fruits = ["apple", "banana", "mango"]
+
+for fruit in fruits:
+    print(fruit)
+```
+
+**Output**
+
+```
+apple
+banana
+mango
+```
+
+**How it works:** in each iteration, `fruit` takes the next value from the list. When the list is finished, the loop ends.
+
+### Looping over a string
+
+```python
+for letter in "DATA":
+    print(letter)
+```
+
+**Output**
+
+```
+D
+A
+T
+A
+```
+
+### Looping over a dictionary
+
+```python
+row = {"id": 1, "name": "Asha", "city": "Chennai"}
+
+for key in row:
+    print("Key:", key)
+
+for value in row.values():
+    print("Value:", value)
+
+for key, value in row.items():
+    print(key, "->", value)
+```
+
+| Loop style | Gives you |
+|---|---|
+| `for k in d` | keys |
+| `for v in d.values()` | values |
+| `for k, v in d.items()` | key and value together |
+
+### enumerate(): index and value together
+
+```python
+names = ["Asha", "Ravi", "Meena"]
+
+for index, name in enumerate(names, start=1):
+    print(index, name)
+```
+
+**Output**
+
+```
+1 Asha
+2 Ravi
+3 Meena
+```
+
+### zip(): loop over two lists together
+
+```python
+names = ["Asha", "Ravi", "Meena"]
+salaries = [40000, 55000, 62000]
+
+for name, salary in zip(names, salaries):
+    print(name, salary)
+```
+
+**Output**
+
+```
+Asha 40000
+Ravi 55000
+Meena 62000
+```
+
+---
+
+## 4. The range() Function
+
+`range()` generates a sequence of numbers. It is most often used with a `for` loop.
+
+| Form | Meaning | Example | Numbers produced |
+|---|---|---|---|
+| `range(stop)` | 0 up to stop - 1 | `range(5)` | 0, 1, 2, 3, 4 |
+| `range(start, stop)` | start up to stop - 1 | `range(1, 6)` | 1, 2, 3, 4, 5 |
+| `range(start, stop, step)` | jump by step | `range(0, 10, 2)` | 0, 2, 4, 6, 8 |
+
+**The stop value is never included.**
+
+```python
+print(list(range(5)))
+print(list(range(1, 6)))
+print(list(range(0, 10, 2)))
+print(list(range(10, 0, -2)))
+print(list(range(5, 0, -1)))
+```
+
+**Output**
+
+```
+[0, 1, 2, 3, 4]
+[1, 2, 3, 4, 5]
+[0, 2, 4, 6, 8]
+[10, 8, 6, 4, 2]
+[5, 4, 3, 2, 1]
+```
+
+A negative step counts **down**, and then `start` must be larger than `stop`.
+
+### Using range() in a loop
+
+```python
+for i in range(1, 6):
+    print(i)
+```
+
+### Looping with an index
+
+```python
+fruits = ["apple", "banana", "mango"]
+
+for i in range(len(fruits)):
+    print(i, fruits[i])
+```
+
+`enumerate()` is the cleaner way to do the same thing.
+
+> `range()` does not build the whole list in memory. It produces numbers one by one when needed, so `range(1000000)` is very light.
+
+---
+
+## 5. The while Loop
+
+A `while` loop repeats as long as its condition is `True`.
+
+### Syntax
+
+```python
+while condition:
+    # code block (indented)
+```
+
+### Example: count from 1 to 5
+
+```python
+count = 1
+
+while count <= 5:
+    print(count)
+    count += 1
+```
+
+**Output**
+
+```
+1
+2
+3
+4
+5
+```
+
+### Trace table
+
+| Step | `count` before check | `count <= 5` | Action | `count` after |
+|---|---|---|---|---|
+| 1 | 1 | True | print 1 | 2 |
+| 2 | 2 | True | print 2 | 3 |
+| 3 | 3 | True | print 3 | 4 |
+| 4 | 4 | True | print 4 | 5 |
+| 5 | 5 | True | print 5 | 6 |
+| 6 | 6 | False | loop ends | 6 |
+
+### A while loop needs three things
+
+1. A variable that starts with a value (`count = 1`)
+2. A condition that is checked every time (`count <= 5`)
+3. A change inside the loop that moves it towards ending (`count += 1`)
+
+### Example: sum of numbers 1 to 100
+
+```python
+total = 0
+n = 1
+
+while n <= 100:
+    total += n
+    n += 1
+
+print(total)
+```
+
+**Output**
+
+```
+5050
+```
+
+### Example: countdown
+
+```python
+n = 5
+
+while n > 0:
+    print(n)
+    n -= 1
+
+print("Go!")
+```
+
+### Infinite loop
+
+If the condition never becomes `False`, the loop never ends.
+
+```text
+count = 1
+while count <= 5:
+    print(count)
+    # count is never increased, so this prints 1 forever
+```
+
+Stop a runaway program in the terminal with `Ctrl + C`.
+
+An infinite loop is sometimes written **on purpose** with `while True:` and stopped using `break` (see section 7).
+
+---
+
+## 6. for vs while
+
+| | `for` | `while` |
+|---|---|---|
+| Based on | A sequence or a range | A condition |
+| Number of repeats | Known in advance | Not known in advance |
+| Counter updated by | Python automatically | You, inside the loop |
+| Risk of infinite loop | Very low | Higher |
+| Typical use | Rows in a file, items in a list | Retry until success, wait for a condition |
+
+**Rule of thumb:** use `for` when you know what you are looping over. Use `while` when you loop until something happens.
+
+---
+
+## 7. break Statement
+
+`break` **stops the loop immediately** and moves to the code after the loop.
+
+```python
+for i in range(1, 11):
+    if i == 5:
+        break
+    print(i)
+
+print("Loop ended")
+```
+
+**Output**
+
+```
+1
+2
+3
+4
+Loop ended
+```
+
+### Example: stop at the first bad record
+
+```python
+statuses = ["ok", "ok", "error", "ok"]
+
+for index, status in enumerate(statuses):
+    if status == "error":
+        print("First error at position", index)
+        break
+```
+
+**Output**
+
+```
+First error at position 2
+```
+
+---
+
+## 8. continue Statement
+
+`continue` **skips the rest of the current iteration** and jumps to the next one. The loop itself keeps running.
+
+```python
+for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i)
+```
+
+**Output**
+
+```
+1
+2
+4
+5
+```
+
+### Example: skip records with missing salary
+
+```python
+rows = [
+    {"id": 1, "salary": 40000},
+    {"id": 2, "salary": None},
+    {"id": 3, "salary": 62000},
+]
+
+total = 0
+
+for row in rows:
+    if row["salary"] is None:
+        print("Skipping row", row["id"])
+        continue
+    total += row["salary"]
+
+print("Total salary:", total)
+```
+
+**Output**
+
+```
+Skipping row 2
+Total salary: 102000
+```
+
+### break vs continue
+
+| | `break` | `continue` |
+|---|---|---|
+| Effect | Ends the whole loop | Skips only the current iteration |
+| After it runs | Code after the loop | Next iteration of the loop |
+
+---
+
+## 9. pass Statement
+
+`pass` does **nothing**. It is a placeholder for code you will write later. Python needs at least one statement inside a block, and `pass` fills that space.
+
+```python
+for i in range(3):
+    pass
+
+age = 20
+if age > 18:
+    pass
+```
+
+Without `pass`, an empty block causes an `IndentationError`.
+
+| Statement | What it does |
+|---|---|
+| `break` | Stops the loop |
+| `continue` | Skips to the next iteration |
+| `pass` | Does nothing, keeps the code valid |
+
+---
+
+## 10. The else Clause on Loops
+
+A loop can have an `else` block. It runs **only when the loop finishes normally**, meaning it was **not** ended by `break`.
+
+```python
+for i in range(1, 4):
+    print(i)
+else:
+    print("Loop finished without break")
+```
+
+**Output**
+
+```
+1
+2
+3
+Loop finished without break
+```
+
+If `break` runs, the `else` block is skipped.
+
+### Example: prime number check
+
+```python
+n = 29
+
+for i in range(2, n):
+    if n % i == 0:
+        print(n, "is not prime")
+        break
+else:
+    print(n, "is prime")
+```
+
+**Output**
+
+```
+29 is prime
+```
+
+The `else` runs only if no divisor was found, which is exactly when the number is prime.
+
+---
+
+## 11. Nested Loops
+
+A loop inside another loop is a **nested loop**. For each iteration of the outer loop, the inner loop runs completely.
+
+```python
+for i in range(1, 3):
+    for j in range(1, 3):
+        print(i, j)
+```
+
+**Output**
+
+```
+1 1
+1 2
+2 1
+2 2
+```
+
+### Trace table
+
+| `i` | `j` | Output |
+|---|---|---|
+| 1 | 1 | `1 1` |
+| 1 | 2 | `1 2` |
+| 2 | 1 | `2 1` |
+| 2 | 2 | `2 2` |
+
+**Total iterations = outer iterations x inner iterations** (here 2 x 2 = 4).
+
+### Example: multiplication table
+
+```python
+number = 5
+
+for i in range(1, 11):
+    print(f"{number} x {i} = {number * i}")
+```
+
+### Example: table for 1 to 3
+
+```python
+for number in range(1, 4):
+    for i in range(1, 4):
+        print(f"{number} x {i} = {number * i}")
+    print("---")
+```
+
+> `break` inside a nested loop stops **only the inner loop**.
+
+---
+
+## 12. Star and Number Patterns
+
+Pattern questions are common in interviews. They test nested loops and your understanding of rows and columns.
+
+**Method:** the outer loop controls the **rows**, and the inner loop (or string repetition) controls what is printed in each row.
+
+`end=" "` keeps the next print on the same line, and an empty `print()` moves to the next line.
+
+### Square
+
+```python
+n = 4
+
+for i in range(n):
+    for j in range(n):
+        print("*", end=" ")
+    print()
+```
+
+**Output**
+
+```
+* * * *
+* * * *
+* * * *
+* * * *
+```
+
+### Right triangle
+
+```python
+n = 5
+
+for i in range(1, n + 1):
+    print("* " * i)
+```
+
+**Output**
+
+```
+*
+* *
+* * *
+* * * *
+* * * * *
+```
+
+The same pattern with a nested loop:
+
+```python
+n = 5
+
+for i in range(1, n + 1):
+    for j in range(i):
+        print("*", end=" ")
+    print()
+```
+
+### Inverted right triangle
+
+```python
+n = 5
+
+for i in range(n, 0, -1):
+    print("* " * i)
+```
+
+**Output**
+
+```
+* * * * *
+* * * *
+* * *
+* *
+*
+```
+
+### Pyramid
+
+```python
+n = 5
+
+for i in range(1, n + 1):
+    print(" " * (n - i) + "* " * i)
+```
+
+**Output**
+
+```
+    *
+   * *
+  * * *
+ * * * *
+* * * * *
+```
+
+Each row has `n - i` leading spaces and `i` stars.
+
+### Hollow square
+
+```python
+n = 5
+
+for i in range(n):
+    if i == 0 or i == n - 1:
+        print("* " * n)
+    else:
+        print("* " + "  " * (n - 2) + "*")
+```
+
+**Output**
+
+```
+* * * * *
+*       *
+*       *
+*       *
+* * * * *
+```
+
+### Diamond
+
+```python
+n = 4
+
+for i in range(1, n + 1):
+    print(" " * (n - i) + "* " * i)
+
+for i in range(n - 1, 0, -1):
+    print(" " * (n - i) + "* " * i)
+```
+
+**Output**
+
+```
+   *
+  * *
+ * * *
+* * * *
+ * * *
+  * *
+   *
+```
+
+### Number triangle
+
+```python
+n = 5
+
+for i in range(1, n + 1):
+    for j in range(1, i + 1):
+        print(j, end=" ")
+    print()
+```
+
+**Output**
+
+```
+1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5
+```
+
+---
+
+## 13. Loops in Data Engineering
+
+### 1. Processing every row
+
+```python
+rows = [
+    {"id": 1, "name": "Asha", "salary": 40000},
+    {"id": 2, "name": "Ravi", "salary": 55000},
+    {"id": 3, "name": "Meena", "salary": 62000},
+]
+
+total = 0
+highest = rows[0]["salary"]
+
+for row in rows:
+    total += row["salary"]
+    if row["salary"] > highest:
+        highest = row["salary"]
+
+print("Total:", total)
+print("Highest:", highest)
+print("Average:", total / len(rows))
+```
+
+### 2. Cleaning values
+
+```python
+raw_names = ["  asha ", "RAVI", " meena"]
+clean_names = []
+
+for name in raw_names:
+    clean_names.append(name.strip().title())
+
+print(clean_names)
+```
+
+**Output**
+
+```
+['Asha', 'Ravi', 'Meena']
+```
+
+### 3. Counting values (frequency)
+
+```python
+cities = ["Chennai", "Madurai", "Chennai", "Coimbatore", "Chennai"]
+counts = {}
+
+for city in cities:
+    counts[city] = counts.get(city, 0) + 1
+
+print(counts)
+```
+
+**Output**
+
+```
+{'Chennai': 3, 'Madurai': 1, 'Coimbatore': 1}
+```
+
+### 4. Processing data in batches
+
+```python
+rows = list(range(1, 11))
+batch_size = 4
+
+for start in range(0, len(rows), batch_size):
+    batch = rows[start:start + batch_size]
+    print("Processing batch:", batch)
+```
+
+**Output**
+
+```
+Processing batch: [1, 2, 3, 4]
+Processing batch: [5, 6, 7, 8]
+Processing batch: [9, 10]
+```
+
+### 5. Retry logic with while
+
+```python
+max_retries = 3
+attempt = 1
+
+while attempt <= max_retries:
+    print(f"Attempt {attempt}: connecting...")
+    connected = attempt == 3
+    if connected:
+        print("Connected")
+        break
+    attempt += 1
+else:
+    print("All retries failed")
+```
+
+**Output**
+
+```
+Attempt 1: connecting...
+Attempt 2: connecting...
+Attempt 3: connecting...
+Connected
+```
+
+### 6. Reading an API page by page
+
+```python
+pages = {1: ["a", "b"], 2: ["c"], 3: []}
+page = 1
+all_records = []
+
+while True:
+    records = pages.get(page, [])
+    if not records:
+        break
+    all_records.extend(records)
+    page += 1
+
+print(all_records)
+```
+
+**Output**
+
+```
+['a', 'b', 'c']
+```
+
+This is the standard pattern for pagination: keep requesting pages until an empty page comes back.
+
+### 7. Detecting duplicates
+
+```python
+seen_ids = set()
+incoming = [101, 102, 101, 103, 102]
+
+for record_id in incoming:
+    if record_id in seen_ids:
+        print("Duplicate:", record_id)
+    else:
+        seen_ids.add(record_id)
+```
+
+---
+
+## 14. Common Mistakes
+
+| Mistake | Problem | Fix |
+|---|---|---|
+| Forgetting to update the counter in `while` | Infinite loop | Change the variable inside the loop |
+| `continue` placed before `count += 1` in a `while` | Counter never updates, infinite loop | Update the counter before `continue` |
+| `range(1, 10)` expecting 10 included | Stops at 9 | Use `range(1, 11)` |
+| Missing colon or indentation | `SyntaxError` / `IndentationError` | End the line with `:` and indent the block |
+| `range(len(items))` for simple loops | Longer and easier to get wrong | Use `for item in items` or `enumerate()` |
+| Changing a list while looping over it | Items get skipped | Loop over a copy or build a new list |
+
+### Changing a list while looping over it
+
+```python
+numbers = [2, 4, 6, 8]
+
+for n in numbers:
+    if n % 2 == 0:
+        numbers.remove(n)
+
+print(numbers)
+```
+
+**Output**
+
+```
+[4, 8]
+```
+
+All four numbers are even, but two remain. Removing an item shifts the later items forward, so the loop skips one. The safe way is to build a new list:
+
+```python
+numbers = [2, 4, 6, 8, 9]
+odd_numbers = []
+
+for n in numbers:
+    if n % 2 != 0:
+        odd_numbers.append(n)
+
+print(odd_numbers)
+```
+
+---
+
+## 15. Interview Questions
+
+**1. What is a loop and why do we use it?**
+A loop repeats a block of code. We use it to avoid writing the same code many times and to process collections of any size.
+
+**2. What is the difference between `for` and `while`?**
+`for` iterates over a sequence or range and ends automatically. `while` repeats as long as a condition is `True`, and you must update the condition yourself.
+
+**3. What does `range(2, 10, 3)` produce?**
+`2, 5, 8`. It starts at 2, jumps by 3, and stops before 10.
+
+**4. What is the difference between `break`, `continue` and `pass`?**
+`break` ends the loop. `continue` skips to the next iteration. `pass` does nothing and is only a placeholder.
+
+**5. What does the `else` block of a loop do?**
+It runs when the loop completes without hitting `break`. It is useful for search loops such as a prime check.
+
+**6. How do you get the index and the value in a loop?**
+Use `enumerate()`: `for i, value in enumerate(items)`.
+
+**7. How do you loop through a dictionary?**
+`for k in d` gives keys, `d.values()` gives values, and `d.items()` gives both.
+
+**8. How do you loop over two lists at the same time?**
+Use `zip()`: `for a, b in zip(list_a, list_b)`.
+
+**9. What is an infinite loop? Can it be useful?**
+A loop whose condition never becomes `False`. It is used on purpose as `while True:` with a `break`, for example for polling or paginated reads.
+
+**10. What happens if you modify a list while looping over it?**
+Items can be skipped, because removing an element shifts the rest. Loop over a copy or build a new list.
+
+**11. What is the number of iterations in a nested loop with an outer range of 3 and an inner range of 4?**
+12 (3 x 4).
+
+**12. Does `range()` return a list?**
+No. It returns a range object that produces numbers on demand. Use `list(range(...))` to see them.
+
+---
+
+## 16. Practice Tasks
+
+Write these yourself without looking at the examples above. Predict the output before you run each one.
+
+**Basic**
+
+1. Print the numbers 1 to 10 using a `for` loop.
+2. Print the numbers 10 to 1 using a `for` loop and `range()`.
+3. Print all even numbers from 1 to 20.
+4. Print the sum of numbers from 1 to 100 using a `for` loop, then using a `while` loop.
+5. Print the multiplication table of any number up to 10.
+6. Print each character of the word `"PYTHON"` on a new line.
+
+**Logic**
+
+7. Print the numbers 1 to 15, but skip multiples of 3 (use `continue`).
+8. Given `[4, 8, 15, 16, 23, 42]`, stop and print the first number greater than 15 (use `break`).
+9. Reverse the string `"data"` using a loop.
+10. Count the vowels in `"data engineering"`.
+11. Find the largest number in a list **without** using `max()`.
+12. Calculate the factorial of 5 using a loop.
+13. Check whether a number is prime using a `for` loop with `else`.
+14. FizzBuzz: for 1 to 30, print `Fizz` for multiples of 3, `Buzz` for multiples of 5, `FizzBuzz` for both, otherwise the number.
+
+**Patterns (interview favourites)**
+
+15. Print a 5 x 5 square of stars.
+16. Print a right triangle of stars with 5 rows.
+17. Print an inverted right triangle with 5 rows.
+18. Print a pyramid with 5 rows.
+19. Print the number triangle `1`, `1 2`, `1 2 3`, up to 5 rows.
+20. Print a hollow square of size 5.
+
+**Data engineering**
+
+21. Given a list of dictionaries with `name` and `salary`, print the total and average salary.
+22. Given a list of cities with repeats, build a dictionary that counts each city.
+23. Split a list of 25 numbers into batches of 10 and print each batch.
+24. Simulate a retry: try up to 5 times and stop as soon as the attempt number equals 4.
+
+**Predict the output**
+
+```python
+for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i, end=" ")
+```
+
+```python
+for i in range(1, 6):
+    if i == 3:
+        break
+    print(i, end=" ")
+```
+
+```python
+print(list(range(10, 0, -3)))
+```
+
+```python
+count = 0
+for i in range(3):
+    for j in range(2):
+        count += 1
+print(count)
+```
+
+```python
+for i in range(3):
+    print(i)
+else:
+    print("done")
+```
+
+<details>
+<summary>Answers to the predict-the-output questions (try first)</summary>
+
+```
+1 2 4 5
+1 2
+[10, 7, 4, 1]
+6
+0
+1
+2
+done
+```
+
+</details>
+
+---
+
+## 17. Quick Revision
+
+| Concept | Remember |
+|---|---|
+| `for` loop | Iterates over a sequence; ends by itself |
+| `while` loop | Runs while the condition is `True`; update the variable yourself |
+| `range(start, stop, step)` | `stop` is excluded; negative step counts down |
+| `break` | Stops the whole loop |
+| `continue` | Skips the current iteration only |
+| `pass` | Does nothing; placeholder |
+| Loop `else` | Runs only if the loop was not stopped by `break` |
+| Nested loop | Inner loop runs fully for each outer iteration |
+| `enumerate()` | Index and value |
+| `zip()` | Two sequences together |
+| `dict.items()` | Key and value together |
+| Patterns | Outer loop = rows, inner loop = columns |
+
+---
+
+## 🔗 Navigation
+
+- **Previous:** Day 02, Python Operators
+- **Next:** Day 04 (coming soon)
